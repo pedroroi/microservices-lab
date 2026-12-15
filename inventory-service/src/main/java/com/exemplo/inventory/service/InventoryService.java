@@ -91,13 +91,13 @@ public class InventoryService {
         InventoryReservation reservation = reservationRepository.findWithLockByOrderNumber(orderNumber)
                 .orElseThrow();
 
-        if (reservation.getStatus() == ReservationStatus.RESERVED) {
-            log.info("Reserva não está pendente, naada a liberar: orderNumber={}, status={}",
+        if (reservation.getStatus() != ReservationStatus.RESERVED) {
+            log.info("Reserva não está pendente, nada a liberar: orderNumber={}, status={}",
                     orderNumber, reservation.getStatus());
             return;
         }
 
-        inventory.setQuantity(inventory.getQuantity() - reservation.getQuantity());
+        inventory.setQuantity(inventory.getQuantity() + reservation.getQuantity());
         reservation.release();
         log.info("Reserva liberada: orderNumber={}, devolvidas={}", orderNumber, reservation.getQuantity());
     }
