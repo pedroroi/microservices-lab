@@ -23,6 +23,11 @@ public class GlobalExceptionHandler {
         return problem(HttpStatus.UNPROCESSABLE_CONTENT, "Reserva inválida", ex);
     }
 
+    @ExceptionHandler(UnknownSkuException.class)
+    public ProblemDetail handleUnknownSku(UnknownSkuException ex) {
+        return problem(HttpStatus.NOT_FOUND, "Produto não encontrado", ex);
+    }
+
     private ProblemDetail problem(HttpStatus status, String title, RuntimeException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, ex.getMessage());
         problem.setTitle(title);
