@@ -58,7 +58,7 @@ class InventoryReservationTests {
 
     private Callable<Boolean> reserveAfter(CountDownLatch start, String orderNumber, String skuCode, int quantity) {
         return () -> {
-            start.wait();
+            start.await();
             try {
                 inventoryService.reserve(new ReservationRequest(orderNumber, skuCode, quantity));
                 return true;
